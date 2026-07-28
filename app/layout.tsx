@@ -8,15 +8,38 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteUrl = "https://bellathehusky.dog";
+const siteTitle = "The Heroic Husky — $BELLA";
+const siteDescription =
+  "The true story of the husky who charged a black bear to save a six-year-old boy.";
+const ogImageUrl = `${siteUrl}/og-image.png`;
+
 export const metadata: Metadata = {
-  title: "The Heroic Husky — $BELLA",
-  description:
-    "Inspired by the true story of Bella, the husky who protected a six-year-old boy from a charging black bear. A documentary-first community on Solana.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "The Heroic Husky — $BELLA",
-    description:
-      "Inspired by the true story of Bella. Good dog. Bad day to be a bear.",
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
     type: "website",
+    images: [
+      {
+        url: ogImageUrl,
+        width: 1200,
+        height: 630,
+        alt: siteTitle,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: [ogImageUrl],
   },
 };
 
