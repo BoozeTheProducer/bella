@@ -23,7 +23,7 @@ export function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 md:py-5">
         <a
           href="#"
           className="text-sm font-semibold tracking-[0.12em] text-white uppercase transition-opacity duration-500 hover:opacity-60"
@@ -75,7 +75,7 @@ export function Navbar() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-border bg-background/95 backdrop-blur-2xl md:hidden"
           >
-            <div className="flex flex-col gap-1 px-6 py-8">
+            <div className="flex flex-col gap-1 px-4 py-8">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}

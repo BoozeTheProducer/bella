@@ -2,6 +2,8 @@ export const PROJECT_NAME = "The Heroic Husky";
 
 export const HERO_IMAGE = "/images/hero-bella.png";
 
+export const HERO_IMAGE_MOBILE = "/images/hero-bella-mobile.png";
+
 export const CONTRACT_ADDRESS =
   "98KqVYXFNeAC5SuvmC2PXcf6e5dXcqh4nJiGKiCmpump";
 

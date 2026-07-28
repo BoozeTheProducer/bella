@@ -1,0 +1,40 @@
+---
+description: Standoff section — desktop locked, mobile-only via isolated implementations
+globs: "{components/sections/TaleOfTheTape.tsx,components/sections/FightCard.tsx,components/sections/hero/Broadcast*.tsx,components/sections/hero/FightStatsTable.tsx,app/globals.css}"
+alwaysApply: false
+---
+
+# Standoff — Desktop Locked
+
+The desktop Standoff section is **approved and locked**.
+
+## Hard rules
+
+1. Do **not** change desktop layout, spacing, sizing, positioning, or styling.
+2. Do **not** modify shared desktop/mobile components (TSX structure, props, class names, or base CSS).
+3. If a mobile change would require editing shared code, **create a mobile-specific implementation** instead.
+
+## Mobile implementation strategy
+
+- **Components**: Add separate mobile components (e.g. `TaleOfTheTapeMobile.tsx`) or a thin mobile wrapper; switch at the breakpoint in `FightCard.tsx` only if the switch itself does not alter desktop output.
+- **CSS**: Add new mobile-only rules inside `@media (max-width: 768px)` or new mobile-only class names (e.g. `.broadcast-plate--mobile`). Never edit existing base `.broadcast-*` rules outside media queries.
+- **Tailwind**: Use `max-md:` only when desktop styles on that element are unchanged.
+
+## Forbidden
+
+- Editing shared TSX used by both breakpoints
+- Refactoring shared components to accommodate mobile
+- Changing base (non-media-query) `.broadcast-*` rules in `globals.css`
+- Conditional logic inside shared components that alters desktop DOM or classes
+
+## Affected files
+
+- `components/sections/TaleOfTheTape.tsx` (locked — do not edit)
+- `components/sections/FightCard.tsx`
+- `components/sections/hero/Broadcast*.tsx` (locked unless mobile-only duplicates exist)
+- `components/sections/hero/FightStatsTable.tsx` (locked — use mobile duplicate if needed)
+- `app/globals.css` (broadcast block ~line 1094+; mobile overrides in `@media` only)
+
+## Before editing
+
+If a request cannot be done without touching shared/desktop code, **stop and explain why** — do not modify files.

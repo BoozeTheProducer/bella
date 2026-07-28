@@ -76,7 +76,7 @@ body {
   animation: hero-ken-burns 20s linear infinite;
 }
 
-/* Cinematic edge blend — dissolves image into page background */
+/* Cinematic edge blend ? dissolves image into page background */
 .hero-edge-fade {
   pointer-events: none;
   position: absolute;
@@ -115,9 +115,9 @@ body {
   letter-spacing: 0.38em;
 }
 
-/* Hero → Standoff transition banner
+/* Hero ? Standoff transition banner
    Chapter rhythm: only the banner wrap provides vertical gaps around the gold strip.
-   Preceding sections use padding-bottom: 0 so the gap matches hero → THE FIGHT. */
+   Preceding sections use padding-bottom: 0 so the gap matches hero ? THE FIGHT. */
 .broadcast-transition-banner-wrap {
   --banner-chapter-gap: clamp(64px, 8vw, 96px);
   padding: var(--banner-chapter-gap) 0;
@@ -190,7 +190,7 @@ body {
   padding: 6rem 1.5rem;
 }
 
-/* ── Story — compact trailer beat ── */
+/* ?? Story ? compact trailer beat ?? */
 
 .story-section {
   background: var(--background);
@@ -320,7 +320,7 @@ body {
   }
 }
 
-/* ── Story bridge — narrative to token ── */
+/* ?? Story bridge ? narrative to token ?? */
 
 .story-bridge-section {
   background: var(--background);
@@ -448,7 +448,7 @@ button.story-bridge-actions__button:hover {
   }
 }
 
-/* ── Join The Story — cinematic finale ── */
+/* ?? Join The Story ? cinematic finale ?? */
 
 .join-story-section {
   background: var(--background);
@@ -483,7 +483,7 @@ button.story-bridge-actions__button:hover {
   text-transform: uppercase;
 }
 
-/* ── Buy infographic — video + step columns ── */
+/* ?? Buy infographic ? video + step columns ?? */
 
 .buy-infographic {
   position: relative;
@@ -595,7 +595,25 @@ button.story-bridge-actions__button:hover {
   -webkit-line-clamp: 2;
 }
 
-/* ── Community finale — layered closing chapter ── */
+@media (max-width: 639px) {
+  .buy-infographic {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .buy-infographic__media::after {
+    display: none;
+  }
+
+  .buy-infographic__steps {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    width: 100%;
+  }
+}
+
+/* ?? Community finale ? layered closing chapter ?? */
 
 .community-final {
   --community-image-offset-y: clamp(10rem, 18vw, 14rem);
@@ -709,6 +727,31 @@ button.story-bridge-actions__button:hover {
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+  .community-image {
+    width: 145%;
+    -webkit-mask-type: alpha;
+    mask-type: alpha;
+  }
+
+  .community-final {
+    --community-image-shift-y: -48px;
+    --community-image-mask: linear-gradient(
+      to bottom,
+      transparent 0px,
+      rgba(0, 0, 0, 1) 80px,
+      rgba(0, 0, 0, 1) calc(100% - 80px),
+      transparent 100%
+    );
+    min-height: 25rem;
+  }
+
+  .community-content__icon {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
 }
 
 .join-story-visual {
@@ -918,7 +961,7 @@ button.story-bridge-actions__button:hover {
   }
 }
 
-/* ── Tokenomics — cinematic collectible cards ── */
+/* ?? Tokenomics ? cinematic collectible cards ?? */
 
 .tokenomics-section {
   background: var(--background);
@@ -1091,7 +1134,7 @@ button.story-bridge-actions__button:hover {
   }
 }
 
-/* ── Broadcast Graphic Package ── */
+/* ?? Broadcast Graphic Package ?? */
 
 .broadcast-metallic {
   background: linear-gradient(
@@ -1121,7 +1164,7 @@ button.story-bridge-actions__button:hover {
   --color-accent: #c9a44d;
 }
 
-/* ── Layer 1: Full-width background ── */
+/* ?? Layer 1: Full-width background ?? */
 
 .broadcast-background {
   position: relative;
@@ -1134,7 +1177,7 @@ button.story-bridge-actions__button:hover {
   background: #050505;
 }
 
-/* Span full site width — scaled down 10% */
+/* Span full site width ? scaled down 10% */
 .broadcast-background__video {
   position: absolute;
   inset: 0;
@@ -1170,7 +1213,7 @@ button.story-bridge-actions__button:hover {
   display: none;
 }
 
-/* Soft edge blend only — mirrors video framing, does not alter video */
+/* Soft edge blend only ? mirrors video framing, does not alter video */
 .broadcast-background__edge-fade {
   position: absolute;
   inset: 0;
@@ -1229,7 +1272,7 @@ button.story-bridge-actions__button:hover {
   pointer-events: none;
 }
 
-/* ── Layer 2: Single title card (movie poster overlay) ── */
+/* ?? Layer 2: Single title card (movie poster overlay) ?? */
 
 .broadcast-title-card {
   position: relative;
@@ -1792,7 +1835,198 @@ button.story-bridge-actions__button:hover {
     0 0 1px rgba(0, 0, 0, 0.9);
 }
 
-/* ── Footer disclaimer ── */
+/* ?? Standoff mobile ? MP4 framing + typography rebalance ?? */
+
+@media (max-width: 768px) {
+  #fight-card {
+    margin-top: -20px;
+    overflow-x: clip;
+  }
+
+  /* Section-level grain (z-30) paints above the MP4 on mobile. */
+  #fight-card > .film-grain {
+    z-index: 0;
+  }
+
+  #fight-card > :not(.film-grain) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .broadcast-plate {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  .broadcast-background {
+    aspect-ratio: 1320 / 960;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  .broadcast-background__video {
+    transform: translate(-16px, 60px) scale(1.08);
+    z-index: 2;
+  }
+
+  /* Misaligned edge-fade uses desktop transform and paints above the video (z-index: 2). */
+  .broadcast-background__edge-fade {
+    display: none;
+  }
+
+  .broadcast-background__grain {
+    z-index: 1;
+  }
+
+  /* Header scrim sits in the title-card layer above the MP4 on mobile. */
+  .broadcast-header::before {
+    display: none;
+  }
+
+  .broadcast-title-card {
+    min-width: 0;
+    width: min(92vw, 100%);
+    max-width: 100%;
+    justify-self: center;
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding-bottom: 20px;
+  }
+
+  .broadcast-title-card__content,
+  .broadcast-center-composition {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .broadcast-title-card .broadcast-stats {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .broadcast-header {
+    width: 100%;
+    max-width: 100%;
+    padding-top: 18px;
+  }
+
+  .broadcast-header__eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.42em;
+  }
+
+  .broadcast-header__title {
+    margin-top: 10px;
+    font-size: 2.5rem;
+  }
+
+  .broadcast-header__date {
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+  }
+
+  .broadcast-header__location {
+    margin-top: 5px;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .broadcast-center-composition {
+    margin-top: 16px;
+    gap: 12px;
+  }
+
+  .broadcast-vs-emblem {
+    width: 63px;
+    height: 63px;
+  }
+
+  .broadcast-title-card .broadcast-vs-shield {
+    width: 63px;
+    height: 63px;
+  }
+
+  .broadcast-vs-glow {
+    inset: -13px;
+  }
+
+  .broadcast-vs-shield__line {
+    left: -54px;
+    right: -54px;
+  }
+
+  .broadcast-vs-text {
+    font-size: calc((3.25rem + 5px) * 0.56);
+  }
+
+  .broadcast-stats-row {
+    padding: 8px 0;
+  }
+
+  .broadcast-stats-value {
+    font-size: 1.125rem;
+  }
+
+  .broadcast-stats-value--left {
+    padding-right: 12px;
+  }
+
+  .broadcast-stats-value--right {
+    padding-left: 12px;
+  }
+
+  .broadcast-stats-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+
+  .broadcast-star {
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .broadcast-winner-panel {
+    width: min(280px, 82vw);
+    padding: 16px 20px 18px;
+  }
+
+  .broadcast-winner-label {
+    font-size: 11px;
+    letter-spacing: 0.42em;
+  }
+
+  .broadcast-winner-name {
+    margin-top: 6px;
+    font-size: 2.375rem;
+  }
+
+  .broadcast-winner-tagline {
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+  }
+}
+
+/* ?? Footer mobile ? two-column nav / connect ?? */
+
+@media (max-width: 767px) {
+  footer .mx-auto > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 7vw, 2.5rem);
+    align-items: start;
+  }
+
+  footer .mx-auto > .grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ?? Footer disclaimer ?? */
 
 .footer-disclaimer {
   margin-top: 3.5rem;
