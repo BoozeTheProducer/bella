@@ -12,7 +12,7 @@ const siteUrl = "https://www.bellathehusky.dog";
 const siteTitle = "The Heroic Husky — $BELLA";
 const siteDescription =
   "The true story of the husky who charged a black bear to save a six-year-old boy.";
-const ogImageUrl = `${siteUrl}/og-image.jpg`;
+const ogImageUrl = `${siteUrl}/images/og-image.jpg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
