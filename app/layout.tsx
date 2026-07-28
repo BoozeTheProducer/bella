@@ -8,7 +8,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = "https://www.bellathehusky.dog";
+const siteUrl = "https://bellathehusky.dog";
 const siteTitle = "The Heroic Husky — $BELLA";
 const siteDescription =
   "The true story of the husky who charged a black bear to save a six-year-old boy.";
