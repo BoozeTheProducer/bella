@@ -45,7 +45,8 @@ async function main() {
     .toBuffer();
 
   const apple180 = await buildVariant(180);
-  const faviconSizes = [16, 32, 48, 64];
+  // to-ico produces broken multi-resolution ICOs above 32px for this source image.
+  const faviconSizes = [16, 32];
   const faviconPngs = await Promise.all(faviconSizes.map(buildVariant));
   const faviconIco = await toIco(faviconPngs);
 
